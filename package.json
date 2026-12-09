@@ -9,11 +9,12 @@
     "build": "vite build && node scripts/inline-dist.js",
     "preview": "vite preview",
     "check": "node scripts/check-site.js",
-    "test": "npm run check && npm run build && npm run test:telegram && npm run test:e2e && npm run test:a11y && npm run test:standalone",
+    "test": "npm run check && npm run build && npm run test:telegram && npm run test:security && npm run test:e2e && npm run test:a11y && npm run test:standalone",
     "test:e2e": "node scripts/test-site.cjs",
     "test:a11y": "node scripts/test-a11y.cjs",
     "test:standalone": "node scripts/test-standalone.cjs",
-    "test:telegram": "node scripts/test-telegram.cjs"
+    "test:telegram": "node scripts/test-telegram.cjs",
+    "test:security": "node scripts/test-security.cjs"
   },
   "keywords": [
     "robot-it",

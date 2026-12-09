@@ -183,32 +183,6 @@ export function initAssistant() {
     );
   }
 
-  async function getRemoteText(query, placeholder) {
-    try {
-      const model = window.claude && (await window.claude.use('sample'));
-      if (!model) return null;
-
-      const prompt = `${assistantConfig.prompt}\n\nالمحادثة السابقة:\n${history
-        .slice(-6)
-        .join('\n')}\nالزائر: ${query}\nالمساعد:`;
-
-      const result = await model(prompt, {
-        cache: false,
-        modelTier: 'quick',
-        onText: ({ text }) => {
-          placeholder.classList.remove('assistant-message--typing');
-          placeholder.textContent = text;
-          scrollToBottom();
-        },
-      });
-
-      if (!result || !result.text) return null;
-      return result.text;
-    } catch {
-      return null;
-    }
-  }
-
   async function send(query) {
     const trimmed = String(query).trim().slice(0, 500);
     if (!trimmed) return;
@@ -218,14 +192,8 @@ export function initAssistant() {
     placeholder.innerHTML = '<span></span><span></span><span></span>';
 
     const fixed = localReply(trimmed);
-    let finalText = fixed.type === 'text' ? fixed.text : '';
 
-    if (fixed.type !== 'links' && !PRICE_PATTERN.test(normalizeArabic(trimmed))) {
-      const remoteText = await getRemoteText(trimmed, placeholder);
-      if (remoteText) finalText = remoteText;
-    }
-
-    await delay(fixed.type === 'links' || finalText ? 320 : 0);
+    await delay(320);
 
     if (fixed.type === 'links') {
       placeholder.remove();
@@ -237,7 +205,7 @@ export function initAssistant() {
 
     placeholder.classList.remove('assistant-message--typing');
     placeholder.innerHTML = '';
-    placeholder.textContent = finalText || fixed.text;
+    placeholder.textContent = fixed.text || assistantConfig.fallback;
     history.push(`الزائر: ${trimmed}`, `المساعد: ${placeholder.textContent}`);
     if (history.length > 24) history.splice(0, history.length - 24);
     scrollToBottom();

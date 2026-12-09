@@ -176,7 +176,7 @@ export function renderFooter() {
 export function renderHeroTags() {
   const mount = document.querySelector('[data-hero-tags]');
   if (!mount) return;
-  mount.innerHTML = heroTags.map((tag) => `<li>${tag}</li>`).join('');
+  mount.innerHTML = heroTags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('');
 }
 
 export function renderServices() {
@@ -188,9 +188,9 @@ export function renderServices() {
       (service) => `
       <article class="service-card" data-reveal>
         <span class="service-card__icon">${icon(service.icon)}</span>
-        <h3 class="service-card__title">${service.title}</h3>
-        <p class="service-card__text">${service.description}</p>
-        <a class="text-link" href="#contact" data-service="${service.title}">
+        <h3 class="service-card__title">${escapeHtml(service.title)}</h3>
+        <p class="service-card__text">${escapeHtml(service.description)}</p>
+        <a class="text-link" href="#contact" data-service="${escapeHtml(service.title)}">
           اطلب الخدمة ${icon('arrow-left')}
         </a>
       </article>`,
@@ -212,11 +212,11 @@ export function renderProjects() {
         </div>
         <div class="project-card__body">
           <ul class="tag-list" aria-label="نوع المشروع">
-            ${project.tags.map((tag) => `<li class="tag">${tag}</li>`).join('')}
+            ${project.tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
           </ul>
-          <h3 class="project-card__title">${project.title}</h3>
-          <p class="project-card__text">${project.description}</p>
-          <a class="text-link" href="#contact" data-service="${project.service}">
+          <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
+          <p class="project-card__text">${escapeHtml(project.description)}</p>
+          <a class="text-link" href="#contact" data-service="${escapeHtml(project.service)}">
             اطلب مشروعاً مشابهاً ${icon('arrow-left')}
           </a>
         </div>
@@ -233,13 +233,13 @@ export function renderContactMethods() {
     .map(
       (method) => `
       <li>
-        <a class="contact-method" href="${method.href}"${
+        <a class="contact-method" href="${escapeHtml(method.href)}"${
           method.external ? ' target="_blank" rel="noopener noreferrer"' : ''
         }>
           <span class="contact-method__icon">${icon(method.icon)}</span>
           <span class="contact-method__content">
-            <span class="contact-method__label">${method.label}</span>
-            <span class="contact-method__value" dir="${method.id === 'email' || method.id === 'instagram' ? 'ltr' : 'auto'}">${method.value}</span>
+            <span class="contact-method__label">${escapeHtml(method.label)}</span>
+            <span class="contact-method__value" dir="${method.id === 'email' || method.id === 'instagram' ? 'ltr' : 'auto'}">${escapeHtml(method.value)}</span>
           </span>
           <span class="contact-method__arrow">${icon('arrow-left')}</span>
         </a>

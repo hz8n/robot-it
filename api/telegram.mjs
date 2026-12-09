@@ -32,8 +32,14 @@ const escapeHtml = (value = '') =>
    بدون هذا، كان message:{} يتحول لـ "[object Object]" ويمر بالتحقق. */
 const asStr = (value) => (typeof value === 'string' ? value : '');
 
-/* القص بعدّ النقاط البرمجية حتى لا ينكسر حرف مركّب (emoji) بنصف وحدة */
-const clean = (value, max) => [...String(value ?? '')].slice(0, max).join('').trim();
+/* القص بعدّ النقاط البرمجية حتى لا ينكسر حرف مركّب (emoji) بنصف وحدة.
+   ونجرّد حروف التحكم وحروف التوجيه البيدي (مثل U+202E) التي تعيد ترتيب
+   النص المعروض وتمكّن من تزوير أسطر بالرسالة المرئية على تيليجرام. */
+const clean = (value, max) =>
+  [...String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')]
+    .slice(0, max)
+    .join('')
+    .trim();
 
 /* حقول سطر واحد: نطوي المسافات والأسطر الجديدة لمنع حقن أسطر مزيفة بالرسالة */
 const cleanLine = (value, max) => clean(String(value ?? '').replace(/\s+/g, ' '), max);
@@ -70,6 +76,7 @@ function hitBucket(key, limit) {
 }
 
 function rateLimited(request) {
+  /* على Vercel تُستبدل ترويسة X-Forwarded-For بعنوان العميل الحقيقي فلا تُزوَّر */
   const forwarded = request.headers.get('x-forwarded-for') || '';
   const ip = forwarded.split(',')[0].trim() || request.headers.get('x-real-ip') || 'unknown';
   return hitBucket(`ip:${ip}`, RATE_LIMIT_PER_IP) || hitBucket('global', RATE_LIMIT_GLOBAL);

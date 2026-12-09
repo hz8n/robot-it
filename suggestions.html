@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-text-size="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- direct-open:start -->
+    <script>
+      if (location.protocol === 'file:') {
+        location.replace('dist/suggestions.html' + location.hash);
+      }
+    </script>
+    <!-- direct-open:end -->
+    <title>اقتراحاتكم | ROBOT IT</title>
+    <meta
+      name="description"
+      content="شارك اقتراحك لتحسين موقع ROBOT IT: التصميم، سهولة الاستخدام، المحتوى، أو أي فكرة جديدة."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ROBOT IT" />
+    <meta name="application-name" content="ROBOT IT" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_JO" />
+    <meta property="og:site_name" content="ROBOT IT" />
+    <meta property="og:title" content="اقتراحاتكم | ROBOT IT" />
+    <meta property="og:description" content="شارك اقتراحك لتحسين موقع ROBOT IT: التصميم، سهولة الاستخدام، المحتوى، أو أي فكرة جديدة." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem('robotit-theme') === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+          const sizes = ['normal', 'large', 'small'];
+          const savedSize = localStorage.getItem('robotit-text-size');
+          if (sizes.includes(savedSize)) {
+            document.documentElement.dataset.textSize = savedSize;
+          }
+        } catch {
+          /* تجاهل حالات التخزين غير المتاحة */
+        }
+      })();
+    </script>
+  </head>
+  <body data-page="suggestions">
+    <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+    <div data-header></div>
+
+    <main id="main">
+      <section class="page-intro" aria-labelledby="suggestions-title">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="مسار التنقل">
+            <a href="index.html">الرئيسية</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">اقتراحات</span>
+          </nav>
+          <p class="section-kicker">رأيك يفرق</p>
+          <h1 class="page-intro__title" id="suggestions-title">اقتراحاتكم</h1>
+          <p class="page-intro__lead">
+            رأيك بيهمنا. احكيلنا شو بتحب نحسّن أو نضيف على الموقع — كل اقتراح بنقرأه وبنراجعه.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--compact" aria-label="نموذج الاقتراحات">
+        <div class="container">
+          <div class="suggestion-layout">
+            <form
+              class="form-card"
+              id="suggestion-form"
+              data-form
+              data-form-title="اقتراح لموقع ROBOT IT"
+              data-form-source="suggestions"
+              novalidate
+            >
+              <div class="form-card__head">
+                <h2>اكتب اقتراحك</h2>
+                <p>عبّي الحقول، وبتجهّز اقتراحك مباشرة على واتساب أو الإيميل.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="suggestion-name">الاسم (اختياري)</label>
+                <input
+                  id="suggestion-name"
+                  name="الاسم"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="80"
+                  placeholder="اسمك"
+                  aria-describedby="suggestion-name-error"
+                />
+                <p class="form-error" id="suggestion-name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="suggestion-topic">الاقتراح عن شو؟ <span class="required-mark" aria-hidden="true">*</span></label>
+                <select
+                  id="suggestion-topic"
+                  name="نوع الاقتراح"
+                  required
+                  data-topic-select
+                  aria-describedby="suggestion-topic-error"
+                ></select>
+                <p class="form-error" id="suggestion-topic-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="suggestion-message">اقتراحك <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea
+                  id="suggestion-message"
+                  name="الاقتراح"
+                  rows="6"
+                  maxlength="1500"
+                  required
+                  minlength="6"
+                  placeholder="مثلاً: بقترح تضيفوا..."
+                  aria-describedby="suggestion-message-error"
+                ></textarea>
+                <p class="form-error" id="suggestion-message-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit" value="wa">إرسال عبر واتساب</button>
+                <button class="btn btn--secondary" type="submit" value="mail">إرسال عبر الإيميل</button>
+              </div>
+              <input
+                class="form-honeypot"
+                type="text"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <div class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <aside class="suggestion-aside">
+              <span class="suggestion-aside__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.5.5.8 1.1.8 1.9v.2h6v-.2c0-.8.3-1.4.8-1.9A6 6 0 0 0 12 3Z"/></svg>
+              </span>
+              <h2>شو بنقدر نحسّن؟</h2>
+              <p>أي ملاحظة صغيرة بتساعدنا. هدول أكثر الأشياء اللي بيهمنا نعرف رأيك فيها:</p>
+              <ul class="check-list">
+                <li>وضوح المحتوى وسهولة الوصول للمعلومة</li>
+                <li>تجربة الاستخدام على الموبايل</li>
+                <li>الخدمات والمشاريع المعروضة</li>
+                <li>أداء الموقع وسرعته</li>
+              </ul>
+              <div class="suggestion-aside__note">
+                <span aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                كل اقتراح بيوصل الفريق مباشرة عبر واتساب أو الإيميل.
+              </div>
+              <a class="text-link" href="index.html">العودة للرئيسية</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+    <div data-assistant></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

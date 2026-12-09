@@ -1,0 +1,565 @@
+/* =========================================================
+   الهيدر
+   ========================================================= */
+
+/* يسمح للهيدر بالالتصاق أثناء التمرير رغم وجود حاوية التركيب */
+[data-header] {
+  display: contents;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+}
+
+.brand__mark {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.brand__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand__name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand__tagline {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.main-nav__link {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.main-nav__link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.main-nav__link.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+.header__cta {
+  min-height: 40px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding-inline: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.install-btn .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.install-btn[hidden],
+.install-panel[hidden] {
+  display: none !important;
+}
+
+.install-panel {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.install-panel__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.install-panel__title {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.install-panel__steps {
+  margin-block: 0 0.6rem;
+  margin-inline-start: 1.25rem;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.install-panel__hint {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.install-panel__close {
+  flex: none;
+}
+
+/* شريط التثبيت الرفيع أعلى الموقع — يمرّر مع الصفحة ولا يلتصق */
+.install-strip {
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.install-strip[hidden] {
+  display: none !important;
+}
+
+.install-strip__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-block: 0.45rem;
+}
+
+.install-strip__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.install-strip__text .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--color-primary);
+}
+
+.install-strip__text-short {
+  display: none;
+}
+
+.install-strip__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.install-strip__action:hover {
+  color: var(--color-primary-hover);
+}
+
+.install-strip__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset-inline-end: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.install-strip__close:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.install-strip__close .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle__sun,
+.theme-toggle__moon {
+  display: flex;
+}
+
+:root[data-theme='light'] .theme-toggle__sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle__moon {
+  display: none;
+}
+
+.text-size-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.text-size-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* =========================================================
+   شريط أقسام الهاتف
+   ========================================================= */
+
+.section-bar {
+  display: none;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.section-bar__track {
+  display: flex;
+  gap: 0.25rem;
+  padding-block: 0.45rem;
+  padding-inline: max(clamp(1rem, 4vw, 1.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-bar__track::-webkit-scrollbar {
+  display: none;
+}
+
+.section-bar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.section-bar__link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.section-bar__link:active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.section-bar__link.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* =========================================================
+   الفوتر
+   ========================================================= */
+
+.site-footer {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.footer__description {
+  max-width: 21rem;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.social-list {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.social-link:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.social-link .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer__title {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer__link {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+.footer__link:hover,
+.footer__link.is-active {
+  color: var(--color-text);
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer__contact a,
+.footer__location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  transition: color var(--transition);
+}
+
+.footer__contact a:hover {
+  color: var(--color-text);
+}
+
+.footer__contact .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--color-text-subtle);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   استجابة الهيدر والفوتر
+   ========================================================= */
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 72px);
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .section-bar {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .section-bar__track {
+    gap: 0.1rem;
+    padding-block: 0.4rem;
+  }
+
+  .section-bar__link {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.76rem;
+  }
+
+  .install-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.55rem;
+  }
+
+  .install-btn span {
+    display: none;
+  }
+
+  .text-size-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .install-strip__inner {
+    padding-inline-end: 2.75rem;
+  }
+
+  .install-strip__text-full {
+    display: none;
+  }
+
+  .install-strip__text-short {
+    display: inline;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .header__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+}

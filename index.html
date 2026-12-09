@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-text-size="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- direct-open:start -->
+    <script>
+      if (location.protocol === 'file:') {
+        location.replace('dist/index.html' + location.hash);
+      }
+    </script>
+    <!-- direct-open:end -->
+    <title>ROBOT IT | فريق البرمجة والتطوير</title>
+    <meta
+      name="description"
+      content="ROBOT IT فريق برمجة وتطوير في عمّان، يبني مواقع وتطبيقات وأنظمة ذكية من الفكرة حتى الإطلاق."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ROBOT IT" />
+    <meta name="application-name" content="ROBOT IT" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_JO" />
+    <meta property="og:site_name" content="ROBOT IT" />
+    <meta property="og:title" content="ROBOT IT | فريق البرمجة والتطوير" />
+    <meta property="og:description" content="ROBOT IT فريق برمجة وتطوير في عمّان، يبني مواقع وتطبيقات وأنظمة ذكية من الفكرة حتى الإطلاق." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem('robotit-theme') === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+          const sizes = ['normal', 'large', 'small'];
+          const savedSize = localStorage.getItem('robotit-text-size');
+          if (sizes.includes(savedSize)) {
+            document.documentElement.dataset.textSize = savedSize;
+          }
+        } catch {
+          /* تجاهل حالات التخزين غير المتاحة */
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ROBOT IT",
+        "description": "فريق برمجة وتطوير يبني مواقع وتطبيقات وأنظمة ذكية.",
+        "email": "robott10itt@gmail.com",
+        "telephone": "+962796657497",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "عمّان",
+          "addressCountry": "JO"
+        },
+        "sameAs": [
+          "https://www.instagram.com/robot.itt",
+          "https://snapchat.com/t/AFtSCJuN"
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+    <div data-header></div>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <p class="hero__eyebrow">
+              <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+              فريق برمجة وتطوير — عمّان، الأردن
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              نبرمج أفكارك، ونحوّلها لمنتجات رقمية حقيقية.
+            </h1>
+            <p class="hero__lead">
+              ROBOT IT فريق برمجة وتطوير يبني مواقع وتطبيقات وأنظمة ذكية بجودة احترافية، من أول فكرة
+              حتى الإطلاق.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">ابدأ مشروعك</a>
+              <a class="btn btn--secondary" href="#services">استكشف خدماتنا</a>
+            </div>
+            <ul class="hero__tags" data-hero-tags aria-label="مجالات العمل"></ul>
+          </div>
+
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero-preview">
+              <div class="hero-preview__bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-url">app.robot-it.dev</span>
+                <span class="window-menu"></span>
+              </div>
+              <div class="hero-preview__body">
+                <div class="hero-preview__head">
+                  <div>
+                    <span class="preview-eyebrow">لوحة المشروع</span>
+                    <span class="preview-heading">خطة مشروعك القادم</span>
+                  </div>
+                  <span class="status-pill"><i></i> قيد التنفيذ</span>
+                </div>
+
+                <div class="preview-progress">
+                  <div class="preview-progress__head"><span>التقدم</span><span>68%</span></div>
+                  <div class="preview-progress__track"><span style="--progress: 68%"></span></div>
+                </div>
+
+                <ul class="preview-plan">
+                  <li class="is-done">
+                    <span class="preview-plan__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+                    <span class="preview-plan__label">الفكرة والنطاق</span>
+                    <span class="preview-plan__state">مكتمل</span>
+                  </li>
+                  <li class="is-done">
+                    <span class="preview-plan__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+                    <span class="preview-plan__label">التصميم والهوية</span>
+                    <span class="preview-plan__state">مكتمل</span>
+                  </li>
+                  <li class="is-active">
+                    <span class="preview-plan__icon preview-plan__icon--dot"><i></i></span>
+                    <span class="preview-plan__label">البرمجة والتطوير</span>
+                    <span class="preview-plan__state">قيد العمل</span>
+                  </li>
+                  <li>
+                    <span class="preview-plan__icon preview-plan__icon--empty"></span>
+                    <span class="preview-plan__label">الاختبار والإطلاق</span>
+                    <span class="preview-plan__state">التالي</span>
+                  </li>
+                </ul>
+
+                <div class="preview-footer">
+                  <span class="preview-footer__team">
+                    <img class="preview-logo" src="/logo.png" alt="" width="24" height="24" decoding="async" />
+                    <span>فريق ROBOT IT</span>
+                  </span>
+                  <span class="preview-footer__time">آخر تحديث اليوم</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-note">
+              <span class="hero-note__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+              <span class="hero-note__text"><strong>تسليم واضح</strong><small>من الفكرة إلى الإطلاق</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="section-kicker">خدماتنا</p>
+              <h2 class="section-title" id="services-title">كل ما يحتاجه مشروعك الرقمي.</h2>
+            </div>
+            <p class="section-lead">
+              من الفكرة إلى التصميم والبرمجة والتسويق — نشتغل معك على المشروع كامل، بخطوات واضحة.
+            </p>
+          </div>
+          <div class="services__grid" data-services></div>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="section-kicker">أمثلة من الشغل</p>
+              <h2 class="section-title" id="projects-title">مشاريعنا</h2>
+            </div>
+            <p class="section-lead">
+              نماذج توضيحية من نوعية المشاريع التي نبنيها. نضيف مشاريعنا الحقيقية هنا عند إطلاقها.
+            </p>
+          </div>
+          <div class="projects__grid" data-projects></div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about__grid" data-about></div>
+          <div class="process" data-process></div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="container cta__inner">
+          <div class="cta__content">
+            <p class="section-kicker">جاهز للخطوة الأولى؟</p>
+            <h2 class="cta__title" id="cta-title">عندك فكرة؟ خلينا نبنيها.</h2>
+            <p class="cta__text">احكيلنا شو بدك، وبنقترح عليك أفضل طريق للتنفيذ.</p>
+          </div>
+          <a class="btn btn--primary" href="#contact">تواصل معنا</a>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="section-kicker">تواصل</p>
+              <h2 class="section-title" id="contact-title">احكيلنا عن فكرتك.</h2>
+            </div>
+            <p class="section-lead">
+              احكيلنا عن فكرتك على أي حساب من حساباتنا. للأسعار، تواصل معنا وبنحكيلك التفاصيل حسب
+              مشروعك.
+            </p>
+          </div>
+
+          <div class="contact__grid">
+            <form
+              class="form-card"
+              id="contact-form"
+              data-form
+              data-form-title="رسالة من موقع ROBOT IT"
+              data-form-source="contact"
+              novalidate
+            >
+              <div class="form-card__head">
+                <h3>ابعتلنا رسالة</h3>
+                <p>عبّي الحقول، وبتجهّز رسالتك مباشرة على واتساب أو الإيميل.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-name">الاسم <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="الاسم"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  placeholder="اسمك"
+                  aria-describedby="contact-name-error"
+                />
+                <p class="form-error" id="contact-name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-service">نوع الخدمة <span class="required-mark" aria-hidden="true">*</span></label>
+                <select
+                  id="contact-service"
+                  name="الخدمة"
+                  required
+                  data-service-select
+                  aria-describedby="contact-service-error"
+                ></select>
+                <p class="form-error" id="contact-service-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">رسالتك <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea
+                  id="contact-message"
+                  name="الرسالة"
+                  rows="5"
+                  maxlength="1500"
+                  required
+                  minlength="10"
+                  placeholder="احكيلنا شو بدك تشتغل عليه..."
+                  aria-describedby="contact-message-error"
+                ></textarea>
+                <p class="form-error" id="contact-message-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit" value="wa">إرسال عبر واتساب</button>
+                <button class="btn btn--secondary" type="submit" value="mail">إرسال عبر الإيميل</button>
+              </div>
+              <p class="form-note">بنستخدم معلوماتك للرد على طلبك فقط.</p>
+              <input
+                class="form-honeypot"
+                type="text"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <div class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <aside class="contact-card">
+              <div class="contact-card__head">
+                <h3>طرق التواصل</h3>
+                <p>اختر الطريقة الأسهل إلك.</p>
+              </div>
+              <ul class="contact-list" data-contact-methods></ul>
+              <p class="contact-card__location">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                عمّان، الأردن
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <div data-assistant></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

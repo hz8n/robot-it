@@ -4,7 +4,7 @@
  * - الملفات الثابتة (صور/مانيفست): الكاش أولاً.
  * ارفع رقم الإصدار عند تغيير قائمة الملفات المخزّنة مسبقاً.
  */
-const CACHE_NAME = 'robot-it-v1';
+const CACHE_NAME = 'robot-it-v2';
 
 const PRECACHE = [
   './',

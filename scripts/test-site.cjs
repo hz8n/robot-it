@@ -111,10 +111,10 @@ let browser = null;
     };
   });
   expect('حالة نجاح الإرسال', sendState.text.includes('جاهزة') && sendState.text.includes('واتساب'), sendState.text);
-  expect('رابط واتساب جاهز', sendState.link.startsWith('https://wa.me/962796657497?text='), sendState.link);
+  expect('رابط واتساب جاهز', sendState.link.startsWith('https://wa.me/962779122780?text='), sendState.link);
   expect(
     'فتح واتساب',
-    Boolean(popup && /wa\.me|whatsapp\.com/.test(popup.url()) && popup.url().includes('962796657497')),
+    Boolean(popup && /wa\.me|whatsapp\.com/.test(popup.url()) && popup.url().includes('962779122780')),
     popup ? popup.url() : 'no popup',
   );
   if (popup) await popup.close();

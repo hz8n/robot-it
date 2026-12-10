@@ -11,9 +11,9 @@ export const site = {
     'ROBOT IT فريق برمجة وتطوير في عمّان، يبني مواقع وتطبيقات وأنظمة ذكية من الفكرة حتى الإطلاق.',
   location: 'عمّان، الأردن',
   email: 'robott10itt@gmail.com',
-  phone: '+962796657497',
-  phoneDisplay: '+962 79 665 7497',
-  whatsapp: '962796657497',
+  phone: '+962779122780',
+  phoneDisplay: '+962 77 912 2780',
+  whatsapp: '962779122780',
   instagram: 'https://www.instagram.com/robot.itt?bqrl=c2JvMXRwN2czM2N5&utm_source=qr',
   instagramHandle: '@robot.itt',
   snapchat: 'https://snapchat.com/t/AFtSCJuN',
@@ -217,7 +217,7 @@ export const assistant = {
 لا تذكر أسماء أعضاء الفريق.
 الاقتراحات: توجد صفحة «اقتراحات» في القائمة العلوية.
 الأسعار: لا تذكر أي سعر أبداً. إذا سُئلت عن الأسعار أو التكلفة قل: تواصل معنا وبنحكيلك التفاصيل حسب مشروعك.
-التواصل: واتساب واتصال +962796657497، إيميل robott10itt@gmail.com، إنستغرام robot.itt، سناب شات ROBOT IT.`,
+التواصل: واتساب واتصال +962779122780، إيميل robott10itt@gmail.com، إنستغرام robot.itt، سناب شات ROBOT IT.`,
   rules: [
     [/تسويق|سوشال|سوشيال|اداره.{0,6}حساب|تديرو|محتوي/, 'بنقدّم إدارة حسابات التواصل وتنظيم المحتوى والنشر.'],
     [
